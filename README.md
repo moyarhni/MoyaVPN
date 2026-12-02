@@ -1,115 +1,103 @@
-MoYa Smart VPN
+MoYa VPN
 
-Project: MoYa Smart VPN
-Version: 0.3.0
+Project: MoYa VPN Android
 Platform: Android
-Repository: MoYaVPN
+Repository: MoyaVPN
+Development Branch: "moya-vpn-android"
 
 ---
 
 1. Project Overview
 
-MoYa Smart VPN is an Android VPN application designed with a modular architecture, secure connectivity, and a simple bilingual user interface.
+MoYa VPN is an Android VPN application based on a modular architecture.
 
-The project aims to provide reliable VPN connectivity through an Xray-based engine and Android VPNService.
+The project focuses on secure connectivity, reliable VPN operation, and a simple Persian and English user interface.
 
-2. Source Archive
+The application uses an Xray-based VPN engine and Android VPNService.
 
-The source archive is located at:
+2. Repository Structure
 
-"MoYaSmartVPN-0.3.0-source.zip"
+The project uses a dedicated development branch:
 
-This archive is the source package for version 0.3.0.
+"moya-vpn-android"
 
-Before making changes:
+Android application source:
 
-- Inspect the archive.
-- Verify its integrity.
-- Inspect the project structure.
-- Identify existing source files and dependencies.
-- Check whether the repository already contains newer or modified project files.
+"app/moya-vpn/"
 
-Do not assume that the ZIP archive is newer than the existing repository.
+GitHub Actions workflow:
 
-3. Main Development Goals
+".github/workflows/moya-vpn-android.yml"
+
+The "main" branch is reserved for the repository's main files and documentation.
+
+3. Development Goals
 
 - Android VPNService integration.
 - Xray-based VPN engine.
 - Modular engine architecture.
 - Secure connection management.
 - DNS and IP leak protection.
-- Persian and English user interface.
-- Reliable connection and disconnection handling.
+- Persian and English interface.
+- Reliable connection and disconnection.
 - Android compatibility.
 
-Psiphon integration is currently excluded. Keep only a placeholder for possible future integration.
+Psiphon integration is currently excluded. Keep a placeholder for possible future integration.
 
-4. Instructions for AI Coding Agents (Omni)
+4. AI Coding Agent Instructions (Omni)
 
 Omni is authorized to inspect, develop, repair, and prepare this project for Android builds.
 
-Follow these instructions in order:
+Step 1: Inspect
 
-Step 1: Repository Inspection
+1. Read this README.
+2. Inspect the complete repository.
+3. Inspect the "moya-vpn-android" branch.
+4. Review existing source files and configurations.
+5. Identify missing components and build problems.
+6. Preserve all completed development work.
 
-1. Inspect the complete repository.
-2. Read this README.
-3. Locate and inspect the source archive.
-4. Verify the archive integrity.
-5. Compare the archive with existing repository files.
-6. Identify missing files, duplicate files, and build configuration problems.
-7. Report the initial project status.
+Step 2: Development
 
-Step 2: Project Integration
+1. Work within the existing Android project.
+2. Preserve the current architecture.
+3. Fix existing errors before adding unnecessary components.
+4. Avoid duplicate files and dependencies.
+5. Keep changes isolated from unrelated projects.
 
-1. Extract the source archive into a temporary workspace.
-2. Inspect all Android modules.
-3. Identify the correct Gradle configuration.
-4. Check dependencies and library versions.
-5. Integrate the source without overwriting unrelated repository content.
-6. Preserve existing working code whenever possible.
+Do not restart development from scratch.
 
-Do not blindly replace the repository with the ZIP contents.
+Step 3: Build Configuration
 
-Step 3: Build Preparation
-
-Configure the project for automated Android builds.
+Prepare the project for automated Android builds.
 
 Requirements:
 
 - Java 17.
 - Compatible Gradle version.
-- Required Android SDK.
+- Android SDK.
 - Correct Android Gradle Plugin.
-- Required Android dependencies.
+- Required dependencies.
 
-Create or update:
+Workflow location:
 
-".github/workflows/android-build.yml"
+".github/workflows/moya-vpn-android.yml"
+
+Step 4: GitHub Actions
 
 The workflow must:
 
-1. Run on manual workflow dispatch.
-2. Support builds triggered by pushes to the main branch.
-3. Set up Java and Android SDK.
-4. Configure Gradle.
-5. Build the Android APK.
-6. Preserve build logs.
-7. Upload the generated APK as a GitHub Actions artifact.
+1. Support manual execution.
+2. Support builds triggered by pushes to the development branch.
+3. Configure Java and Android SDK.
+4. Execute the appropriate Gradle build task.
+5. Generate the Android APK.
+6. Upload the APK as a downloadable artifact.
+7. Preserve useful build logs.
 
-Use the actual Gradle project structure. Do not assume the APK module or task name.
+Do not report a successful build unless an APK was actually generated.
 
-Step 4: Build and Error Resolution
-
-1. Execute the Gradle build.
-2. Inspect build errors.
-3. Fix errors without unnecessary architectural changes.
-4. Repeat the build after each required correction.
-5. Record the final build result.
-
-Do not report a successful build unless the APK file was actually generated.
-
-Step 5: VPN Functionality
+5. VPN Functionality
 
 Inspect and verify:
 
@@ -122,91 +110,65 @@ Inspect and verify:
 - Resource cleanup.
 - Permission handling.
 
-Do not claim that VPN connectivity or TUN functionality works without real device testing.
+TUN, DNS, IPv6, and IP leak protection must be tested on a real Android device before being reported as verified.
 
-5. Security Requirements
+6. Security Requirements
 
-Security is a priority.
-
-- Do not expose API keys, passwords, or private credentials.
-- Do not commit secrets to GitHub.
-- Do not enable withdrawal permissions for exchange-related features.
-- Do not introduce unnecessary external dependencies.
-- Review dependency licenses and security risks.
+- Never expose API keys or private credentials.
+- Never commit secrets to GitHub.
+- Review external dependencies.
 - Preserve Android permission requirements.
 - Avoid DNS and IP leaks.
-- Do not weaken existing security protections to make the build pass.
+- Do not weaken existing security protections.
+- Review third-party licenses.
 
-6. Repository Protection Rules
+7. Repository Protection
 
 Before modifying files:
 
 1. Check Git status.
-2. Inspect existing commits.
-3. Identify modified and untracked files.
-4. Create a safe working state.
+2. Inspect the current branch.
+3. Review existing changes.
+4. Preserve completed work.
 
 Never:
 
 - Delete unrelated files.
-- Overwrite existing source without inspection.
-- Remove existing project modules without approval.
-- Force-push to the main branch.
-- Commit secrets or generated temporary files.
-- Change the project architecture without a clear technical reason.
-
-Keep changes focused and explain important modifications.
-
-7. GitHub Actions
-
-Workflow location:
-
-".github/workflows/android-build.yml"
-
-Expected build output:
-
-"APK downloadable from GitHub Actions Artifacts"
-
-The workflow must not report success if the APK does not exist.
-
-Use clear artifact names, including the project name and version.
+- Overwrite source files without inspection.
+- Force-push.
+- Change the main branch without authorization.
+- Commit or push without explicit approval.
+- Mix this project with other MoYa projects.
 
 8. Required Final Report
 
-After completing the work, provide a report containing:
+After each major development stage, report:
 
 1. Files inspected.
 2. Files created.
 3. Files modified.
 4. Dependencies added or changed.
-5. Build errors found and fixed.
-6. Gradle build result.
-7. APK output path and file size.
-8. GitHub Actions workflow status.
-9. TUN and VPN testing status.
-10. Remaining problems and required actions.
+5. Build errors and fixes.
+6. Build result.
+7. APK location and file size.
+8. GitHub Actions status.
+9. Device testing status.
+10. Remaining tasks.
 
-Clearly separate:
-
-- Completed
-- Not completed
-- Tested successfully
-- Not tested
-
-Never describe an untested feature as working.
+Clearly separate completed, uncompleted, tested, and untested features.
 
 9. Development Policy
 
-The primary objective is to produce a stable, secure, maintainable Android VPN application.
+The primary objective is a stable, secure, maintainable Android VPN application.
 
 Prefer repairing and integrating existing code over unnecessary rewrites.
 
-Make incremental changes, validate them, and preserve working functionality.
+Make incremental changes and verify each stage.
 
-Do not stop after creating the workflow file. The objective is to obtain a real APK through GitHub Actions.
+The final objective is a working Android APK generated through GitHub Actions and verified on a real device.
 
 ---
 
-Project Status: Development and build verification pending.
+Current Status: Development and build verification pending.
 
 End of Project Instructions
